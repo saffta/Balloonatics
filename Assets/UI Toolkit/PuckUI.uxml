@@ -1,6 +1,7 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <Style src="project://database/Assets/UI%20Toolkit/MovementTestStyles.uss?fileID=7433441132597879392&amp;guid=53b14c27395ed4044af2f2c2ff1a7a12&amp;type=3#MovementTestStyles"/>
     <ui:VisualElement name="root" class="root">
-        <ui:VisualElement name="DragArea" style="background-image: url(&quot;project://database/Assets/UI/WhiteCircle.png?fileID=2800000&amp;guid=a2be1e842813c914f96b36fd0c8a487c&amp;type=3#WhiteCircle&quot;); width: 64px; height: 64px; aspect-ratio: 1; -unity-background-image-tint-color: rgba(99, 100, 166, 0.5);"/>
+        <ui:VisualElement name="DragArea" class="drag-area"/>
+        <ui:VisualElement name="ForceArrow" enabled="false" class="hidden" style="background-image: url(&quot;project://database/Assets/UI/WhiteTriangle.png?fileID=2800000&amp;guid=f5c0e5ec6b7a7ab4990a9cab84cb4822&amp;type=3#WhiteTriangle&quot;); -unity-background-image-tint-color: rgb(190, 56, 56); width: 128px; height: 64px; position: absolute; align-self: flex-end; aspect-ratio: 1; right: 50%;"/>
     </ui:VisualElement>
 </ui:UXML>

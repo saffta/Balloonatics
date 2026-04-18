@@ -2,7 +2,6 @@
 }
 
 .root {
-    flex-grow: 1;
     align-self: center;
     align-content: center;
     justify-content: center;
@@ -10,4 +9,17 @@
     aspect-ratio: 1;
     width: 64px;
     height: 64px;
+    flex-grow: 1;
+}
+
+.drag-area {
+    background-image: url("project://database/Assets/UI/WhiteCircle.png?fileID=2800000&guid=a2be1e842813c914f96b36fd0c8a487c&type=3#WhiteCircle");
+    width: 64px;
+    height: 64px;
+    aspect-ratio: 1;
+    -unity-background-image-tint-color: rgba(99, 100, 166, 0.5);
+}
+
+.hidden {
+    visibility: hidden;
 }
