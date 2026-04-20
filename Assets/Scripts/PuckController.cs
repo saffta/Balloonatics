@@ -3,6 +3,9 @@ using UnityEngine.UIElements;
 
 public class PuckController : MonoBehaviour
 {
+    [SerializeField]
+    public float ArrowScaleFactor;
+
     private VisualElement _root;
     private VisualElement _dragStartCircle;
     private VisualElement _forceArrow;
@@ -29,6 +32,7 @@ public class PuckController : MonoBehaviour
         _dragCircleCenter = new(32f, 32f);
 
         _forceArrow = _root.Q<VisualElement>("ForceArrow");
+        _forceArrow.RegisterCallback<PointerMoveEvent>(PointerMoved);
         _forceArrow.RegisterCallback<PointerUpEvent>(EndDrag);
 
         var halfWidth = Screen.width / 2f;
@@ -58,24 +62,34 @@ public class PuckController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (_dragging)
-        {
-            var dragPos = (Camera.main.WorldToScreenPoint(transform.position) - _halfShift);
-            dragPos.Scale(_screenScale);
-            Debug.Log("dragging " + transform.position + " " + dragPos);
-            _root.style.translate = dragPos;
-
-            //RuntimePanelUtils.ScreenToPanel
-        }
+        // NOTE: Only useful if the object moves while dragging, which our pucks shouldn't be doing
+        //if (_dragging)
+        //{
+        //    var dragPos = (Camera.main.WorldToScreenPoint(transform.position) - _halfShift);
+        //    dragPos.Scale(_screenScale);
+        //    Debug.Log("dragging " + transform.position + " " + dragPos);
+        //    _root.style.translate = dragPos;
+        //}
     }
 
     private void StartDrag(PointerDownEvent evt)
     {
-        //var dragPos = Camera.main.WorldToScreenPoint(transform.position);
-        Debug.Log("starting drag " + _root.resolvedStyle.translate + " " + evt.localPosition);
         _dragging = true;
 
-        var forceVector = evt.localPosition - transform.position - _dragCircleCenter;
+        // Show the force arrow.
+        _forceArrow.SetEnabled(true);
+        _forceArrow.RemoveFromClassList("hidden");
+
+        // TODO: Rotate the force arrow so it points from the mouse position to the center of the puck
+        Debug.Log("starting drag " + _root.resolvedStyle.translate + " " + evt.localPosition);
+        UpdateArrow(evt.localPosition);
+
+        // TODO: Capture PointerUpEvent from arrow to end dragging
+    }
+
+    private void UpdateArrow(Vector3 pointerLocalPosition)
+    {
+        var forceVector = pointerLocalPosition - transform.position - _dragCircleCenter;
         forceVector.z = 0f;
         //forceVector.y *= -1f;
         // arrow originally points Vector3.right
@@ -88,23 +102,20 @@ public class PuckController : MonoBehaviour
         {
             rot = 180f - rot;
         }
-            var rotate = new Rotate(rot, Vector3.forward);
-        Debug.Log("force vec" + forceVector + " " + rot + " " + rotate + " " + _forceArrow.resolvedStyle.rotate);
+        var rotate = new Rotate(rot, Vector3.forward);
+        Debug.Log("force vec" + forceVector + " " + rot + " " + rotate);
 
-        // Show the force arrow.
-        _forceArrow.SetEnabled(true);
-        _forceArrow.RemoveFromClassList("hidden");
-
-        // TODO: Rotate the force arrow so it points from the mouse position to the center of the puck
         _forceArrow.style.rotate = new StyleRotate(rotate);
         Debug.Log("after rot " + _forceArrow.resolvedStyle.rotate);
 
-        // TESTING ONLY
-        _dragging = false;
-
         // TODO: Scale the force arrow based on the distance of the mouse to the center of the puck
+        var forceScale = forceVector.magnitude * ArrowScaleFactor;
+        _forceArrow.style.scale = new Vector3(forceScale, forceScale, forceScale);
+    }
 
-        // TODO: Capture PointerUpEvent from arrow to end dragging
+    private void PointerMoved(PointerMoveEvent evt)
+    {
+        UpdateArrow(evt.localPosition);
     }
 
     private void EndDrag(PointerUpEvent evt)
