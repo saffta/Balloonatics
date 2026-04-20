@@ -14,6 +14,7 @@ public class PuckController : MonoBehaviour
     private Vector3 _halfShift;
     private readonly Vector3 _screenScale = new(1, -1, 1);
     private Vector3 _dragCircleCenter;
+    //private Vector3 _forceArrowCenter;
 
     // This function is called when the object becomes enabled and active
     private void OnEnable()
@@ -22,17 +23,25 @@ public class PuckController : MonoBehaviour
 
         _root = uiDocument.rootVisualElement;
         _dragStartCircle = _root.Q<VisualElement>("DragArea");
-        _dragStartCircle.RegisterCallback<PointerDownEvent>(StartDrag);
+        _dragStartCircle.RegisterCallback<PointerDownEvent>(StartDragOnCircle);
+        _dragStartCircle.RegisterCallback<PointerMoveEvent>(PointerMovedOnCircle);
+
+        // I wanted to set _dragCircleCenter here, but the width values aren't set yet, so I can't
+        // grab them programatically
         // NONE OF THESE ARE GETTING USEFUL VALUES. IT'S A BUNCH OF NONSENSE
         //Debug.Log("initial size " + _dragStartCircle.resolvedStyle.width + " x " + _dragStartCircle.resolvedStyle.height
         //    + " " + _dragStartCircle.style.width + " x " + _dragStartCircle.style.height
         //    + " " + _dragStartCircle.resolvedStyle.minWidth + " x " + _dragStartCircle.resolvedStyle.minHeight
         //    + " " + _dragStartCircle.resolvedStyle.maxWidth + " x " + _dragStartCircle.resolvedStyle.maxHeight);
         //_dragCircleCenter = new(_dragStartCircle.resolvedStyle.width / 2f, _dragStartCircle.resolvedStyle.height / 2f);
+        Debug.Log(_dragStartCircle.localBound + " " + _dragStartCircle.worldBound);
+        // I HATE THAT I HAVE TO HARD CODE THIS. IT SHOULD BE EASY TO GET 
         _dragCircleCenter = new(32f, 32f);
+        //_forceArrowCenter = new(128f, 32f);
 
         _forceArrow = _root.Q<VisualElement>("ForceArrow");
-        _forceArrow.RegisterCallback<PointerMoveEvent>(PointerMoved);
+        _forceArrow.RegisterCallback<PointerDownEvent>(StartDragOnArrow);
+        _forceArrow.RegisterCallback<PointerMoveEvent>(PointerMovedOnArrow);
         _forceArrow.RegisterCallback<PointerUpEvent>(EndDrag);
 
         var halfWidth = Screen.width / 2f;
@@ -56,12 +65,12 @@ public class PuckController : MonoBehaviour
     // This function is called when the behaviour becomes disabled or inactive
     private void OnDisable()
     {
-        _dragStartCircle.UnregisterCallback<PointerDownEvent>(StartDrag);
+        _dragStartCircle.UnregisterCallback<PointerDownEvent>(StartDragOnCircle);
     }
 
     // Update is called once per frame
-    void Update()
-    {
+    //void Update()
+    //{
         // NOTE: Only useful if the object moves while dragging, which our pucks shouldn't be doing
         //if (_dragging)
         //{
@@ -70,26 +79,36 @@ public class PuckController : MonoBehaviour
         //    Debug.Log("dragging " + transform.position + " " + dragPos);
         //    _root.style.translate = dragPos;
         //}
-    }
+    //}
 
-    private void StartDrag(PointerDownEvent evt)
+    private void StartDragging()
     {
+        Debug.Log(_dragStartCircle.localBound + " " + _dragStartCircle.worldBound);
         _dragging = true;
 
         // Show the force arrow.
         _forceArrow.SetEnabled(true);
         _forceArrow.RemoveFromClassList("hidden");
-
-        // TODO: Rotate the force arrow so it points from the mouse position to the center of the puck
-        Debug.Log("starting drag " + _root.resolvedStyle.translate + " " + evt.localPosition);
-        UpdateArrow(evt.localPosition);
-
-        // TODO: Capture PointerUpEvent from arrow to end dragging
+        _forceArrow.BringToFront();
     }
 
-    private void UpdateArrow(Vector3 pointerLocalPosition)
+    private void StartDragOnCircle(PointerDownEvent evt)
     {
-        var forceVector = pointerLocalPosition - transform.position - _dragCircleCenter;
+        StartDragging();
+        // Scale and Rotate the Arrow based on pointer position
+        UpdateArrow(evt.localPosition);
+    }
+
+    private void StartDragOnArrow(PointerDownEvent evt)
+    {
+        StartDragging();
+        // Scale and Rotate the Arrow based on the pointer position relative to the drag circle
+        UpdateArrow(_dragStartCircle.WorldToLocal(evt.position));
+    }
+
+    private void UpdateArrow(Vector3 pointerPositionLocalToCircle)
+    {
+        var forceVector = pointerPositionLocalToCircle - transform.position - _dragCircleCenter;
         forceVector.z = 0f;
         //forceVector.y *= -1f;
         // arrow originally points Vector3.right
@@ -103,25 +122,35 @@ public class PuckController : MonoBehaviour
             rot = 180f - rot;
         }
         var rotate = new Rotate(rot, Vector3.forward);
-        Debug.Log("force vec" + forceVector + " " + rot + " " + rotate);
 
         _forceArrow.style.rotate = new StyleRotate(rotate);
-        Debug.Log("after rot " + _forceArrow.resolvedStyle.rotate);
 
-        // TODO: Scale the force arrow based on the distance of the mouse to the center of the puck
+        // Scale the force arrow based on the distance of the mouse to the center of the puck
         var forceScale = forceVector.magnitude * ArrowScaleFactor;
-        _forceArrow.style.scale = new Vector3(forceScale, forceScale, forceScale);
+        _forceArrow.style.scale = new Vector3(forceScale, 1f, 1f);
     }
 
-    private void PointerMoved(PointerMoveEvent evt)
+    private void PointerMovedOnCircle(PointerMoveEvent evt)
     {
-        UpdateArrow(evt.localPosition);
+        if (_dragging)
+        {
+            UpdateArrow(evt.localPosition);
+        }
+    }
+
+    private void PointerMovedOnArrow(PointerMoveEvent evt)
+    {
+        if (_dragging)
+        {
+            UpdateArrow(_dragStartCircle.WorldToLocal(evt.position));
+        }
     }
 
     private void EndDrag(PointerUpEvent evt)
     {
         _dragging = false;
         _forceArrow.SetEnabled(false);
-        _forceArrow.AddToClassList("hidden");
+        _forceArrow.SendToBack();
+        //_forceArrow.AddToClassList("hidden");
     }
 }
