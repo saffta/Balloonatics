@@ -40,7 +40,7 @@ public class PuckController : MonoBehaviour
         //_forceArrowCenter = new(128f, 32f);
 
         _forceArrow = _root.Q<VisualElement>("ForceArrow");
-        _forceArrow.RegisterCallback<PointerDownEvent>(StartDragOnArrow);
+        //_forceArrow.RegisterCallback<PointerDownEvent>(StartDragOnArrow);
         _forceArrow.RegisterCallback<PointerMoveEvent>(PointerMovedOnArrow);
         _forceArrow.RegisterCallback<PointerUpEvent>(EndDrag);
 
@@ -85,6 +85,7 @@ public class PuckController : MonoBehaviour
     {
         Debug.Log(_dragStartCircle.localBound + " " + _dragStartCircle.worldBound);
         _dragging = true;
+        _root.BringToFront();
 
         // Show the force arrow.
         _forceArrow.SetEnabled(true);
@@ -99,12 +100,12 @@ public class PuckController : MonoBehaviour
         UpdateArrow(evt.localPosition);
     }
 
-    private void StartDragOnArrow(PointerDownEvent evt)
-    {
-        StartDragging();
-        // Scale and Rotate the Arrow based on the pointer position relative to the drag circle
-        UpdateArrow(_dragStartCircle.WorldToLocal(evt.position));
-    }
+    //private void StartDragOnArrow(PointerDownEvent evt)
+    //{
+    //    StartDragging();
+    //    // Scale and Rotate the Arrow based on the pointer position relative to the drag circle
+    //    UpdateArrow(_dragStartCircle.WorldToLocal(evt.position));
+    //}
 
     private void UpdateArrow(Vector3 pointerPositionLocalToCircle)
     {
