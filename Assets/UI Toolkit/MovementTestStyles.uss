@@ -18,6 +18,19 @@
     height: 64px;
     aspect-ratio: 1;
     -unity-background-image-tint-color: rgba(99, 100, 166, 0.5);
+    position: absolute;
+}
+
+.force-arrow {
+    background-image: url("project://database/Assets/UI/WhiteTriangle.png?fileID=2800000&guid=f5c0e5ec6b7a7ab4990a9cab84cb4822&type=3#WhiteTriangle");
+    -unity-background-image-tint-color: rgb(190, 56, 56);
+    width: 128px;
+    height: 64px;
+    position: absolute;
+    align-self: flex-end;
+    aspect-ratio: 1;
+    right: 50%;
+    transform-origin: right;
 }
 
 .hidden {
