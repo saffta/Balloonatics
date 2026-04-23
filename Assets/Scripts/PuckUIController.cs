@@ -49,16 +49,12 @@ public class PuckUIController : MonoBehaviour
         _root = uiDocument.rootVisualElement.Q<VisualElement>("root");
         _dragStartCircle = _root.Q<VisualElement>("DragArea");
         _forceArrow = _root.Q<VisualElement>("ForceArrow");
+        // I HATE THAT I HAVE TO HARD CODE THIS. IT SHOULD BE EASY TO GET 
+        _dragCircleCenter = new(32f, 32f);
 
         var halfWidth = Screen.width / 2f;
         var halfHeight = Screen.height / 2f;
         _halfShift = new(halfWidth, halfHeight, 0);
-    }
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    private void Start()
-    {
-        _dragCircleCenter = new(_dragStartCircle.resolvedStyle.width / 2f, _dragStartCircle.resolvedStyle.height / 2f, 0f);
     }
 
     public void AddPuck(GameObject puck)
@@ -97,6 +93,7 @@ public class PuckUIController : MonoBehaviour
         forceArrow.style.translate = screenCast;
 
         _dragGroups[puckEntityId] = new(dragCircle, forceArrow, puckEntityId, puck);
+        //Debug.Log("Drag Group made " + _dragGroups.Count + " " + _dragGroups[puckEntityId]);
     }
 
     // This function is called when the behaviour becomes disabled or inactive
@@ -111,34 +108,42 @@ public class PuckUIController : MonoBehaviour
         }
     }
 
-    private void StartDragging(ref DragGroup dragGroup)
+    private void StartDragging(EntityId groupId)
     {
+        var dragGroup = _dragGroups[groupId];
         dragGroup.Dragging = true;
-        Debug.Log("StartDragging set " + dragGroup);
+        //Debug.Log("StartDragging set " + _dragGroups.Count + " " + dragGroup);
 
         // Show the force arrow.
         dragGroup.Arrow.SetEnabled(true);
         dragGroup.Arrow.RemoveFromClassList("hidden");
         dragGroup.Arrow.BringToFront();
+
+        // This is absolute garbage. Why the hell can't I modify this group in place
+        _dragGroups[groupId] = dragGroup;
     }
 
     private void StartDragOnCircle(PointerDownEvent evt)
     {
         var dragGroup = _dragGroups.First(x => x.Value.Circle == evt.target).Value;
-        Debug.Log("StartDragOnCircle " + evt.target + " " + dragGroup);
-        StartDragging(ref dragGroup);
+        //Debug.Log("StartDragOnCircle " + evt.target + " " + _dragGroups.Count + " " + dragGroup);
+        StartDragging(dragGroup.PuckEntityId);
+        //Debug.Log("StartDragOnCircle after StartDragging " + dragGroup);
 
         // Scale and Rotate the Arrow based on pointer position
-        UpdateArrow(evt.localPosition, ref dragGroup);
+        UpdateArrow(evt.localPosition, dragGroup.PuckEntityId);
     }
 
-    private void UpdateArrow(Vector3 pointerPositionLocalToCircle, ref DragGroup dragGroup)
+    private void UpdateArrow(Vector3 pointerPositionLocalToCircle, EntityId groupId)
     {
+        var dragGroup = _dragGroups[groupId];
+        Debug.Log("UpdateArrow " + pointerPositionLocalToCircle + " " + dragGroup.Puck + " " + dragGroup.Puck.transform + " Puck pos:" + dragGroup.Puck.transform.position + " " + _dragCircleCenter);
         var forceVector = pointerPositionLocalToCircle - dragGroup.Puck.transform.position - _dragCircleCenter;
         forceVector.z = 0f;
         //forceVector.y *= -1f;
         // arrow originally points Vector3.right
         var rot = Vector3.Angle(forceVector, Vector3.right);
+        Debug.Log("UpdateArrow " + forceVector + " " + rot);
         if (forceVector.y > 0f)
         {
             rot -= 180f;
@@ -154,34 +159,39 @@ public class PuckUIController : MonoBehaviour
         // Scale the force arrow based on the distance of the mouse to the center of the puck
         var forceScale = forceVector.magnitude * ArrowScaleFactor;
         dragGroup.Arrow.style.scale = new Vector3(forceScale, 1f, 1f);
+        Debug.Log("UpdateArrow " + _dragGroups.Count + " " + dragGroup + " rotated to " + rot);
     }
 
     private void PointerMovedOnCircle(PointerMoveEvent evt)
     {
         var dragGroup = _dragGroups.First(x => x.Value.Circle == evt.target).Value;
-        Debug.Log("PointerMovedOnCircle " + dragGroup);
+        //Debug.Log("PointerMovedOnCircle " + _dragGroups.Count + " " + dragGroup);
         if (dragGroup.Dragging)
         {
-            UpdateArrow(evt.localPosition, ref dragGroup);
+            UpdateArrow(evt.localPosition, dragGroup.PuckEntityId);
         }
     }
 
     private void PointerMovedOnArrow(PointerMoveEvent evt)
     {
         var dragGroup = _dragGroups.First(x => x.Value.Arrow == evt.target).Value;
-        Debug.Log("PointerMovedOnArrow " + dragGroup);
+        //Debug.Log("PointerMovedOnArrow " + _dragGroups.Count + " " + dragGroup);
         if (dragGroup.Dragging)
         {
-            UpdateArrow(dragGroup.Circle.WorldToLocal(evt.position), ref dragGroup);
+            UpdateArrow(dragGroup.Circle.WorldToLocal(evt.position), dragGroup.PuckEntityId);
         }
     }
 
     private void EndDrag(PointerUpEvent evt)
     {
-        var dragGroup = _dragGroups.FirstOrDefault(x => x.Value.Arrow == evt.target).Value;
-        Debug.Log("EndDrag " + dragGroup);
+        var dragGroupId = _dragGroups.FirstOrDefault(x => x.Value.Arrow == evt.target).Key;
+        var dragGroup = _dragGroups[dragGroupId];
+        //Debug.Log("EndDrag " + _dragGroups.Count + " " + dragGroup);
         dragGroup.Dragging = false;
         dragGroup.Arrow.SetEnabled(false);
         dragGroup.Arrow.SendToBack();
+
+        // Absolute nonsense that I have to reassign it into the dictionary to get the setting to stick
+        _dragGroups[dragGroupId] = dragGroup;
     }
 }
