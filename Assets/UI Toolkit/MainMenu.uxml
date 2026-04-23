@@ -1,0 +1,17 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI%20Toolkit/MovementTestStyles.uss?fileID=7433441132597879392&amp;guid=53b14c27395ed4044af2f2c2ff1a7a12&amp;type=3#MovementTestStyles"/>
+    <ui:VisualElement name="root" class="main-menu-root">
+        <ui:VisualElement name="Background_Container" class="background-container">
+            <ui:VisualElement name="Background_Image" class="background-image" style="flex-grow: 1;"/>
+        </ui:VisualElement>
+        <ui:VisualElement name="Panel" class="panel">
+            <ui:VisualElement name="TitleText_Container" class="title-text-container">
+                <ui:Label text="Balloonatics" name="TitleText_Label" class="title-text-label"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="Button_Container" class="button-container">
+                <ui:Button text="Play" name="Play_Button" class="main-menu-button"/>
+                <ui:Button text="Quit" name="Quit_Button" class="main-menu-button"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

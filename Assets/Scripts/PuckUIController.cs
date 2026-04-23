@@ -35,7 +35,7 @@ public class PuckUIController : MonoBehaviour
             Dragging = false;
         }
 
-        public override string ToString()
+        public override readonly string ToString()
         {
             return "Drag Group: " + PuckEntityId + " dragging:" + Dragging + " Arrow:" + Arrow.enabledInHierarchy;
         }
