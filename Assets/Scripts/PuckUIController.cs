@@ -1,12 +1,16 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UIElements;
 
 public class PuckUIController : MonoBehaviour
 {
+    public static event Action<PuckUIController> OnAimPuckEvent;
+
     [SerializeField]
-    public float ArrowScaleFactor;
+    private float _arrowScaleFactor;
 
     private VisualElement _root;
     private VisualElement _dragStartCircle;
@@ -96,6 +100,72 @@ public class PuckUIController : MonoBehaviour
         //Debug.Log("Drag Group made " + _dragGroups.Count + " " + _dragGroups[puckEntityId]);
     }
 
+    public StyleRotate GetPuckAimDirection(EntityId puckId)
+    {
+        var dragGroup = _dragGroups[puckId];
+        return dragGroup.Arrow.resolvedStyle.rotate;
+    }
+
+    public float GetPuckAimForce(EntityId puckId)
+    {
+        var dragGroup = _dragGroups[puckId];
+        return dragGroup.Arrow.resolvedStyle.scale.value.x;
+    }
+
+    public bool AllPucksAimed()
+    {
+        foreach(var dragGroup in _dragGroups.Values)
+        {
+            if (dragGroup.Arrow.ClassListContains("hidden"))
+            {
+                Debug.Log("AllPucksAimed is false because of " + dragGroup.Arrow.GetClasses());
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public void UnhideAndUpdatePuckUIs()
+    {
+        foreach (var dragGroup in _dragGroups.Values)
+        {
+            var screenCast = Camera.main.WorldToScreenPoint(dragGroup.Puck.transform.position) - _halfShift;
+            screenCast.Scale(_screenScale);
+
+            dragGroup.Circle.style.translate = screenCast;
+            dragGroup.Arrow.style.translate = screenCast;
+
+            dragGroup.Circle.RemoveFromClassList("hidden");
+        }
+    }
+
+    public void HidePuckUIs()
+    {
+        foreach(var dragGroup in _dragGroups.Values)
+        {
+            dragGroup.Circle.AddToClassList("hidden");
+            dragGroup.Arrow.AddToClassList("hidden");
+        }
+    }
+
+    public void RemovePuckUI(EntityId puckId)
+    {
+        var dragGroup = _dragGroups[puckId];
+        if (dragGroup.IsUnityNull())
+        {
+            return;
+        }
+
+        dragGroup.Circle.UnregisterCallback<PointerDownEvent>(StartDragOnCircle);
+        dragGroup.Circle.UnregisterCallback<PointerMoveEvent>(PointerMovedOnCircle);
+        _root.Remove(dragGroup.Circle);
+        dragGroup.Arrow.UnregisterCallback<PointerMoveEvent>(PointerMovedOnArrow);
+        dragGroup.Arrow.UnregisterCallback<PointerUpEvent>(EndDrag);
+        _root.Remove(dragGroup.Arrow);
+
+        _dragGroups.Remove(puckId);
+    }
+
     // This function is called when the behaviour becomes disabled or inactive
     private void OnDisable()
     {
@@ -157,7 +227,7 @@ public class PuckUIController : MonoBehaviour
         dragGroup.Arrow.style.rotate = new StyleRotate(rotate);
 
         // Scale the force arrow based on the distance of the mouse to the center of the puck
-        var forceScale = forceVector.magnitude * ArrowScaleFactor;
+        var forceScale = forceVector.magnitude * _arrowScaleFactor;
         dragGroup.Arrow.style.scale = new Vector3(forceScale, 1f, 1f);
         Debug.Log("UpdateArrow " + _dragGroups.Count + " " + dragGroup + " rotated to " + rot);
     }
@@ -193,5 +263,7 @@ public class PuckUIController : MonoBehaviour
 
         // Absolute nonsense that I have to reassign it into the dictionary to get the setting to stick
         _dragGroups[dragGroupId] = dragGroup;
+
+        OnAimPuckEvent?.Invoke(this);
     }
 }

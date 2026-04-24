@@ -119,6 +119,75 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &143890751
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 143890753}
+  - component: {fileID: 143890752}
+  - component: {fileID: 143890754}
+  m_Layer: 5
+  m_Name: Game UI
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &143890752
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 143890751}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
+  m_PanelSettings: {fileID: 11400000, guid: 523280f2811d7db45aa27037fc7fbf9f, type: 2}
+  m_ParentUI: {fileID: 0}
+  sourceAsset: {fileID: 9197481963319205126, guid: 12f2a006e4b37354e9c04a8b71bd7cba, type: 3}
+  m_SortingOrder: 0
+  m_Position: 0
+  m_WorldSpaceSizeMode: 1
+  m_WorldSpaceWidth: 1920
+  m_WorldSpaceHeight: 1080
+  m_PivotReferenceSize: 0
+  m_Pivot: 0
+  m_WorldSpaceCollider: {fileID: 0}
+--- !u!4 &143890753
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 143890751}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &143890754
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 143890751}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba5259aa77fd12f4599612cfe24e1533, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameUIController
+  _puckObjectController: {fileID: 554381359}
 --- !u!1 &159357504 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8353014241603403520, guid: 65c6c3634d29f5f429d1c5c97bc6a94f, type: 3}
@@ -417,9 +486,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d93f0afb89abdd9488ab23c10f0bca14, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PuckObjectController
-  puckPrefab: {fileID: 8353014241603403520, guid: 65c6c3634d29f5f429d1c5c97bc6a94f, type: 3}
-  puckUIController: {fileID: 2015355379}
-  pucks:
+  _puckPrefab: {fileID: 8353014241603403520, guid: 65c6c3634d29f5f429d1c5c97bc6a94f, type: 3}
+  _puckUIController: {fileID: 2015355379}
+  _puckVelocityScale: 2
+  _pucks:
   - {fileID: 1170138643}
   - {fileID: 159357504}
 --- !u!4 &554381360
@@ -578,7 +648,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1c772e2f048946546931666aba8b9282, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PuckUIController
-  ArrowScaleFactor: 0.05
+  _arrowScaleFactor: 0.05
 --- !u!114 &2015355380
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -594,7 +664,7 @@ MonoBehaviour:
   m_PanelSettings: {fileID: 11400000, guid: 523280f2811d7db45aa27037fc7fbf9f, type: 2}
   m_ParentUI: {fileID: 0}
   sourceAsset: {fileID: 9197481963319205126, guid: ea73ea684459b8447b18dcc59845eac2, type: 3}
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_Position: 0
   m_WorldSpaceSizeMode: 1
   m_WorldSpaceWidth: 1920
@@ -685,3 +755,4 @@ SceneRoots:
   - {fileID: 1729558913}
   - {fileID: 2015355381}
   - {fileID: 554381360}
+  - {fileID: 143890753}
