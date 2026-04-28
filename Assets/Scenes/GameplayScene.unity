@@ -488,7 +488,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PuckObjectController
   _puckPrefab: {fileID: 8353014241603403520, guid: 65c6c3634d29f5f429d1c5c97bc6a94f, type: 3}
   _puckUIController: {fileID: 2015355379}
-  _puckVelocityScale: 2
+  _puckVelocityScale: 200
   _pucks:
   - {fileID: 1170138643}
   - {fileID: 159357504}

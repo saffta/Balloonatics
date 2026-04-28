@@ -30,10 +30,11 @@ public class PuckObjectController : MonoBehaviour
         {
             var puckId = puck.GetEntityId();
             var direction = _puckUIController.GetPuckAimDirection(puckId);
-            var force = _puckUIController.GetPuckAimForce(puckId);
+            var force = _puckUIController.GetPuckAimForce(puckId) * _puckVelocityScale;
 
             Debug.Log("Launch puck " + direction.value.angle + " " + force);
-            var q = Quaternion.AngleAxis(direction.value.angle.value, Vector3.forward);
+            // Since the arrow angle is based on the arrow pointing right but extending left, the angle needs to be spun
+            var q = Quaternion.AngleAxis(direction.value.angle.value + 180, Vector3.down);
             Vector3 forwardVector = q * Vector3.forward;
             var forceVector = forwardVector * force;
             puck.GetComponentInChildren<Rigidbody>().AddForce(forceVector);
