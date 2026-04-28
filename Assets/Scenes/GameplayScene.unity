@@ -152,7 +152,7 @@ MonoBehaviour:
   m_PanelSettings: {fileID: 11400000, guid: 523280f2811d7db45aa27037fc7fbf9f, type: 2}
   m_ParentUI: {fileID: 0}
   sourceAsset: {fileID: 9197481963319205126, guid: 12f2a006e4b37354e9c04a8b71bd7cba, type: 3}
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_Position: 0
   m_WorldSpaceSizeMode: 1
   m_WorldSpaceWidth: 1920
@@ -664,7 +664,7 @@ MonoBehaviour:
   m_PanelSettings: {fileID: 11400000, guid: 523280f2811d7db45aa27037fc7fbf9f, type: 2}
   m_ParentUI: {fileID: 0}
   sourceAsset: {fileID: 9197481963319205126, guid: ea73ea684459b8447b18dcc59845eac2, type: 3}
-  m_SortingOrder: 1
+  m_SortingOrder: 0
   m_Position: 0
   m_WorldSpaceSizeMode: 1
   m_WorldSpaceWidth: 1920
