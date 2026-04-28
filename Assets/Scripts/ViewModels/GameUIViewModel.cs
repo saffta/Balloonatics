@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 
-public class GameUIController : MonoBehaviour
+public class GameUIViewModel : MonoBehaviour
 {
     public PuckObjectController _puckObjectController;
 
@@ -22,15 +22,15 @@ public class GameUIController : MonoBehaviour
         _launchButton = _uiDocument.rootVisualElement.Q<Button>("Launch_Button");
         _launchButton.RegisterCallback<ClickEvent>(LaunchPucks);
 
-        PuckUIController.OnAimPuckEvent += PuckUIController_OnAimPuckEvent;
+        PuckUIViewModel.OnAimPuckEvent += PuckUIController_OnAimPuckEvent;
     }
 
     private void OnDestroy()
     {
-        PuckUIController.OnAimPuckEvent -= PuckUIController_OnAimPuckEvent;
+        PuckUIViewModel.OnAimPuckEvent -= PuckUIController_OnAimPuckEvent;
     }
 
-    private void PuckUIController_OnAimPuckEvent(PuckUIController puckUIController)
+    private void PuckUIController_OnAimPuckEvent(PuckUIViewModel puckUIController)
     {
         if (puckUIController.AllPucksAimed())
         {

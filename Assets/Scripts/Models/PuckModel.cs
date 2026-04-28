@@ -1,0 +1,29 @@
+using UnityEngine;
+
+public class PuckModel : MonoBehaviour
+{
+    /// <summary>
+    /// Current health of the puck
+    /// </summary>
+    public int Health = 100;
+    /// <summary>
+    /// Individual friction coeffictient of this puck. Combines with <see cref="LevelModel.Friction"/>
+    /// </summary>
+    public float Friction = 0.05f;
+    /// <summary>
+    /// Current position of the puck. Updated after launch is resolved
+    /// </summary>
+    public Vector3 Position;
+    /// <summary>
+    /// Angle of the aiming force <see cref="AimForce"/> around the y-axis.
+    /// </summary>
+    public float AimAngle;
+    /// <summary>
+    /// Magnitude of the aim arrow in the direction of <see cref="AimAngle"/>
+    /// </summary>
+    public float AimForce;
+    /// <summary>
+    /// Prefab used to instanitate this puck. Should have a RigidBody that isn't effected by gravity
+    /// </summary>
+    public GameObject PuckPrefab;
+}

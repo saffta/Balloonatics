@@ -5,9 +5,9 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-public class PuckUIController : MonoBehaviour
+public class PuckUIViewModel : MonoBehaviour
 {
-    public static event Action<PuckUIController> OnAimPuckEvent;
+    public static event Action<PuckUIViewModel> OnAimPuckEvent;
 
     [SerializeField]
     private float _arrowScaleFactor;
@@ -16,7 +16,7 @@ public class PuckUIController : MonoBehaviour
     private VisualElement _dragStartCircle;
     private VisualElement _forceArrow;
 
-    private Dictionary<EntityId, DragGroup> _dragGroups = new();
+    private readonly Dictionary<EntityId, DragGroup> _dragGroups = new();
 
     private Vector3 _halfShift;
     private readonly Vector3 _screenScale = new(1, -1, 1);

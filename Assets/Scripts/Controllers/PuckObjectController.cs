@@ -3,7 +3,7 @@ using UnityEngine;
 public class PuckObjectController : MonoBehaviour
 {
     public GameObject _puckPrefab;
-    public PuckUIController _puckUIController;
+    public PuckUIViewModel _puckUIController;
 
     public float _puckVelocityScale;
 

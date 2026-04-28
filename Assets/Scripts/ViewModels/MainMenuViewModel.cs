@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 
-public class MainMenuManager : MonoBehaviour
+public class MainMenuViewModel : MonoBehaviour
 {
     private UIDocument _uiDocument;
     private Button _playButton;
