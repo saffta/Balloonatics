@@ -188,11 +188,62 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameUIController
   _puckObjectController: {fileID: 554381359}
---- !u!1 &159357504 stripped
+--- !u!1 &283471059
 GameObject:
-  m_CorrespondingSourceObject: {fileID: 8353014241603403520, guid: 65c6c3634d29f5f429d1c5c97bc6a94f, type: 3}
-  m_PrefabInstance: {fileID: 1729558913}
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 283471061}
+  - component: {fileID: 283471060}
+  m_Layer: 0
+  m_Name: LevelController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &283471060
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 283471059}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d008d888481a4c498f1dc718cc21cdd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LevelController
+  _levelModel:
+    Player1StartingPositions:
+    - {x: 0, y: 0, z: 0}
+    - {x: -2.61, y: 0, z: -2.82}
+    - {x: 2.61, y: 0, z: -2.82}
+    Player2StartingPositions: []
+    FloorSkin: {fileID: 0}
+    Friction: 0.05
+    Walls: []
+    Obstacles: []
+  _player1Controller: {fileID: 1115286617}
+  _player2Controller: {fileID: 0}
+--- !u!4 &283471061
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 283471059}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.47466, y: 0.05675, z: 0.50787}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &330585543
 GameObject:
   m_ObjectHideFlags: 0
@@ -486,12 +537,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d93f0afb89abdd9488ab23c10f0bca14, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PuckObjectController
-  _puckPrefab: {fileID: 8353014241603403520, guid: 65c6c3634d29f5f429d1c5c97bc6a94f, type: 3}
-  _puckUIController: {fileID: 2015355379}
+  _puckUIViewModel: {fileID: 2015355379}
   _puckVelocityScale: 200
-  _pucks:
-  - {fileID: 1170138643}
-  - {fileID: 159357504}
 --- !u!4 &554381360
 Transform:
   m_ObjectHideFlags: 0
@@ -556,68 +603,61 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1170138643 stripped
+--- !u!1 &1115286616
 GameObject:
-  m_CorrespondingSourceObject: {fileID: 8353014241603403520, guid: 65c6c3634d29f5f429d1c5c97bc6a94f, type: 3}
-  m_PrefabInstance: {fileID: 8331075551982705520}
-  m_PrefabAsset: {fileID: 0}
---- !u!1001 &1729558913
-PrefabInstance:
   m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1115286618}
+  - component: {fileID: 1115286617}
+  m_Layer: 0
+  m_Name: Player1Controller
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1115286617
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1115286616}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9af7b452f0b26e4d828d2b64a83cf39, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerController
+  _playerModel:
+    PlayerID: 
+    Pucks:
+    - Health: 100
+      Friction: 0.05
+      Position: {x: 0, y: 0, z: 0}
+      AimAngle: 0
+      AimForce: 0
+      PuckPrefab: {fileID: 1608609253299108965, guid: a8a3498517ba3ff4dbeaeb20ad9dc845, type: 3}
+  _puckUIViewModel: {fileID: 2015355379}
+  _puckObjectController: {fileID: 554381359}
+--- !u!4 &1115286618
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1115286616}
   serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 5685008615502410432, guid: 65c6c3634d29f5f429d1c5c97bc6a94f, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 2.62
-      objectReference: {fileID: 0}
-    - target: {fileID: 5685008615502410432, guid: 65c6c3634d29f5f429d1c5c97bc6a94f, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5685008615502410432, guid: 65c6c3634d29f5f429d1c5c97bc6a94f, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -2.81
-      objectReference: {fileID: 0}
-    - target: {fileID: 5685008615502410432, guid: 65c6c3634d29f5f429d1c5c97bc6a94f, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5685008615502410432, guid: 65c6c3634d29f5f429d1c5c97bc6a94f, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5685008615502410432, guid: 65c6c3634d29f5f429d1c5c97bc6a94f, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5685008615502410432, guid: 65c6c3634d29f5f429d1c5c97bc6a94f, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5685008615502410432, guid: 65c6c3634d29f5f429d1c5c97bc6a94f, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5685008615502410432, guid: 65c6c3634d29f5f429d1c5c97bc6a94f, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5685008615502410432, guid: 65c6c3634d29f5f429d1c5c97bc6a94f, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8353014241603403520, guid: 65c6c3634d29f5f429d1c5c97bc6a94f, type: 3}
-      propertyPath: m_Name
-      value: Puck (1)
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 65c6c3634d29f5f429d1c5c97bc6a94f, type: 3}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: -0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2015355378
 GameObject:
   m_ObjectHideFlags: 0
@@ -687,63 +727,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &8331075551982705520
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 5685008615502410432, guid: 65c6c3634d29f5f429d1c5c97bc6a94f, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5685008615502410432, guid: 65c6c3634d29f5f429d1c5c97bc6a94f, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5685008615502410432, guid: 65c6c3634d29f5f429d1c5c97bc6a94f, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5685008615502410432, guid: 65c6c3634d29f5f429d1c5c97bc6a94f, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5685008615502410432, guid: 65c6c3634d29f5f429d1c5c97bc6a94f, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5685008615502410432, guid: 65c6c3634d29f5f429d1c5c97bc6a94f, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5685008615502410432, guid: 65c6c3634d29f5f429d1c5c97bc6a94f, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5685008615502410432, guid: 65c6c3634d29f5f429d1c5c97bc6a94f, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5685008615502410432, guid: 65c6c3634d29f5f429d1c5c97bc6a94f, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5685008615502410432, guid: 65c6c3634d29f5f429d1c5c97bc6a94f, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8353014241603403520, guid: 65c6c3634d29f5f429d1c5c97bc6a94f, type: 3}
-      propertyPath: m_Name
-      value: Puck
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 65c6c3634d29f5f429d1c5c97bc6a94f, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -751,8 +734,8 @@ SceneRoots:
   - {fileID: 330585546}
   - {fileID: 410087041}
   - {fileID: 832575519}
-  - {fileID: 8331075551982705520}
-  - {fileID: 1729558913}
   - {fileID: 2015355381}
   - {fileID: 554381360}
   - {fileID: 143890753}
+  - {fileID: 283471061}
+  - {fileID: 1115286618}

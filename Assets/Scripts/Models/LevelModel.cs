@@ -1,6 +1,8 @@
+using System;
 using UnityEngine;
 
-public class LevelModel : MonoBehaviour
+[Serializable]
+public class LevelModel
 {
     /// <summary>
     /// Collection of spawn points for player 1. Should be 3 of them.

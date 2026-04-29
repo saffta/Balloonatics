@@ -1,6 +1,8 @@
-using UnityEngine;
+using System;
+using System.Collections.Generic;
 
-public class PlayerModel : MonoBehaviour
+[Serializable]
+public class PlayerModel
 {
     /// <summary>
     /// ID for the player? /shrug
@@ -12,5 +14,5 @@ public class PlayerModel : MonoBehaviour
     /// <see cref="PuckModel.Health"/> and <see cref="PuckModel.Friction"/>, and the remaining
     /// will be populated by the <see cref="LevelModel"/> or gameplay.
     /// </summary>
-    public PuckModel[] Pucks;
+    public List<PuckModel> Pucks;
 }

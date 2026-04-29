@@ -21,16 +21,17 @@ public class PuckUIViewModel : MonoBehaviour
     private Vector3 _halfShift;
     private readonly Vector3 _screenScale = new(1, -1, 1);
     private Vector3 _dragCircleCenter;
+    private float _arrowLengthPlusBuffer;
 
     private struct DragGroup
     {
         public readonly VisualElement Circle;
-        public readonly VisualElement Arrow;
+        public readonly DragArrow Arrow;
         public readonly EntityId PuckEntityId;
         public readonly GameObject Puck;
         public bool Dragging;
 
-        public DragGroup(VisualElement dragCircle, VisualElement forceArrow, EntityId puckEntityId, GameObject puck)
+        public DragGroup(VisualElement dragCircle, DragArrow forceArrow, EntityId puckEntityId, GameObject puck)
         {
             Circle = dragCircle;
             Arrow = forceArrow;
@@ -52,9 +53,10 @@ public class PuckUIViewModel : MonoBehaviour
 
         _root = uiDocument.rootVisualElement.Q<VisualElement>("root");
         _dragStartCircle = _root.Q<VisualElement>("DragArea");
-        _forceArrow = _root.Q<VisualElement>("ForceArrow");
+        _forceArrow = _root.Q<DragArrow>("ForceArrow");
         // I HATE THAT I HAVE TO HARD CODE THIS. IT SHOULD BE EASY TO GET 
         _dragCircleCenter = new(32f, 32f);
+        _arrowLengthPlusBuffer = 128 - 28;
 
         var halfWidth = Screen.width / 2f;
         var halfHeight = Screen.height / 2f;
@@ -64,6 +66,13 @@ public class PuckUIViewModel : MonoBehaviour
     public void AddPuck(GameObject puck)
     {
         var puckEntityId = puck.GetEntityId();
+        if (_dragGroups.ContainsKey(puckEntityId))
+        {
+            // This group has already been added to the UI list
+            UnhideAndUpdatePuckUI(_dragGroups[puckEntityId]);
+            return;
+        }
+
         // I really don't like that I need to do the cast, then shift, then multiply the y by -1.
         // There is probably a better way, but this is what I have for now.
         var screenCast = Camera.main.WorldToScreenPoint(puck.transform.position) - _halfShift;
@@ -72,7 +81,7 @@ public class PuckUIViewModel : MonoBehaviour
         // Make new Visual Elements
         var dragCircle = new VisualElement();
         _root.Add(dragCircle);
-        var forceArrow = new VisualElement();
+        var forceArrow = new DragArrow();
         _root.Add(forceArrow);
 
         // populate all the information for the new drag circle
@@ -100,10 +109,22 @@ public class PuckUIViewModel : MonoBehaviour
         //Debug.Log("Drag Group made " + _dragGroups.Count + " " + _dragGroups[puckEntityId]);
     }
 
-    public StyleRotate GetPuckAimDirection(EntityId puckId)
+    public float GetPuckAimDirection(EntityId puckId)
     {
         var dragGroup = _dragGroups[puckId];
-        return dragGroup.Arrow.resolvedStyle.rotate;
+        var rotate = dragGroup.Arrow.resolvedStyle.rotate;
+        var angle = rotate.angle.value;
+        // Undoing the manipulation done in UpdateArrow
+        //if (dragGroup.Arrow.ForceVector.y > 0)
+        //{
+        //    angle += 180f;
+        //}
+        //else
+        //{
+        //    angle = 180 - angle;
+        //}
+        //Debug.Log("GetPuckAimDir " + dragGroup.Arrow.ForceVector + " " + rotate.angle.value + "=>" + angle);
+        return angle;
     }
 
     public float GetPuckAimForce(EntityId puckId)
@@ -118,7 +139,6 @@ public class PuckUIViewModel : MonoBehaviour
         {
             if (dragGroup.Arrow.ClassListContains("hidden"))
             {
-                Debug.Log("AllPucksAimed is false because of " + dragGroup.Arrow.GetClasses());
                 return false;
             }
         }
@@ -129,14 +149,19 @@ public class PuckUIViewModel : MonoBehaviour
     {
         foreach (var dragGroup in _dragGroups.Values)
         {
-            var screenCast = Camera.main.WorldToScreenPoint(dragGroup.Puck.transform.position) - _halfShift;
-            screenCast.Scale(_screenScale);
-
-            dragGroup.Circle.style.translate = screenCast;
-            dragGroup.Arrow.style.translate = screenCast;
-
-            dragGroup.Circle.RemoveFromClassList("hidden");
+            UnhideAndUpdatePuckUI(dragGroup);
         }
+    }
+
+    private void UnhideAndUpdatePuckUI(DragGroup dragGroup)
+    {
+        var screenCast = Camera.main.WorldToScreenPoint(dragGroup.Puck.transform.position) - _halfShift;
+        screenCast.Scale(_screenScale);
+
+        dragGroup.Circle.style.translate = screenCast;
+        dragGroup.Arrow.style.translate = screenCast;
+
+        dragGroup.Circle.RemoveFromClassList("hidden");
     }
 
     public void HidePuckUIs()
@@ -207,13 +232,13 @@ public class PuckUIViewModel : MonoBehaviour
     private void UpdateArrow(Vector3 pointerPositionLocalToCircle, EntityId groupId)
     {
         var dragGroup = _dragGroups[groupId];
-        Debug.Log("UpdateArrow " + pointerPositionLocalToCircle + " " + dragGroup.Puck + " " + dragGroup.Puck.transform + " Puck pos:" + dragGroup.Puck.transform.position + " " + _dragCircleCenter);
+        //Debug.Log("UpdateArrow " + pointerPositionLocalToCircle + " " + dragGroup.Puck + " " + dragGroup.Puck.transform + " Puck pos:" + dragGroup.Puck.transform.position + " " + _dragCircleCenter);
         var forceVector = pointerPositionLocalToCircle - dragGroup.Puck.transform.position - _dragCircleCenter;
         forceVector.z = 0f;
         //forceVector.y *= -1f;
         // arrow originally points Vector3.right
         var rot = Vector3.Angle(forceVector, Vector3.right);
-        Debug.Log("UpdateArrow " + forceVector + " " + rot);
+        //Debug.Log("UpdateArrow " + forceVector + " " + rot);
         if (forceVector.y > 0f)
         {
             rot -= 180f;
@@ -227,9 +252,11 @@ public class PuckUIViewModel : MonoBehaviour
         dragGroup.Arrow.style.rotate = new StyleRotate(rotate);
 
         // Scale the force arrow based on the distance of the mouse to the center of the puck
-        var forceScale = forceVector.magnitude * _arrowScaleFactor;
+        var forceScale = forceVector.magnitude / _arrowLengthPlusBuffer;
+        //Debug.Log("Force Vector " + forceVector + " with magnitude " + forceVector.magnitude + " to scale " + forceScale);
         dragGroup.Arrow.style.scale = new Vector3(forceScale, 1f, 1f);
-        Debug.Log("UpdateArrow " + _dragGroups.Count + " " + dragGroup + " rotated to " + rot);
+        dragGroup.Arrow.ForceVector = forceVector;
+        //Debug.Log("UpdateArrow " + _dragGroups.Count + " " + dragGroup + " rotated to " + rot);
     }
 
     private void PointerMovedOnCircle(PointerMoveEvent evt)

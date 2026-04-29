@@ -1,6 +1,8 @@
+using System;
 using UnityEngine;
 
-public class PuckModel : MonoBehaviour
+[Serializable]
+public class PuckModel
 {
     /// <summary>
     /// Current health of the puck
@@ -26,4 +28,18 @@ public class PuckModel : MonoBehaviour
     /// Prefab used to instanitate this puck. Should have a RigidBody that isn't effected by gravity
     /// </summary>
     public GameObject PuckPrefab;
+
+    /// <summary>
+    /// Copy constructor. NOTE: Needs to be manually updated if any additional class variables are added.
+    /// </summary>
+    /// <param name="modelToCopy"></param>
+    public PuckModel(PuckModel modelToCopy)
+    {
+        Health = modelToCopy.Health;
+        Friction = modelToCopy.Friction;
+        Position = modelToCopy.Position;
+        AimAngle = modelToCopy.AimAngle;
+        AimForce = modelToCopy.AimForce;
+        PuckPrefab = modelToCopy.PuckPrefab;
+    }
 }

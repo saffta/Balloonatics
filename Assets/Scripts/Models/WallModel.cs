@@ -1,6 +1,8 @@
+using System;
 using UnityEngine;
 
-public class WallModel : MonoBehaviour
+[Serializable]
+public class WallModel
 {
     /// <summary>
     /// Spawn location of this wall

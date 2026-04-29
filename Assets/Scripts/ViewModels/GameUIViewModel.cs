@@ -21,6 +21,7 @@ public class GameUIViewModel : MonoBehaviour
 
         _launchButton = _uiDocument.rootVisualElement.Q<Button>("Launch_Button");
         _launchButton.RegisterCallback<ClickEvent>(LaunchPucks);
+        _launchButton.AddToClassList("hidden");
 
         PuckUIViewModel.OnAimPuckEvent += PuckUIController_OnAimPuckEvent;
     }
@@ -35,6 +36,7 @@ public class GameUIViewModel : MonoBehaviour
         if (puckUIController.AllPucksAimed())
         {
             _launchButton.SetEnabled(true);
+            _launchButton.RemoveFromClassList("hidden");
         }
     }
 
@@ -42,5 +44,6 @@ public class GameUIViewModel : MonoBehaviour
     {
         _puckObjectController.LaunchPucks();
         _launchButton.SetEnabled(false);
+        _launchButton.AddToClassList("hidden");
     }
 }
