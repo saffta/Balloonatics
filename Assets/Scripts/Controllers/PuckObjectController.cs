@@ -42,7 +42,7 @@ public class PuckObjectController : MonoBehaviour
             var q = Quaternion.AngleAxis(direction, Vector3.up);
             Vector3 forwardVector = q * Vector3.right;
             var forceVector = forwardVector * force;
-            //Debug.Log("Launch puck from " + puck.transform.position + " at " + direction + " with force of " + force + " => " + forwardVector + " " + forceVector);
+            Debug.Log("Launch puck from " + puck.transform.position + " at " + direction + " with force of " + force + " => " + forwardVector + " " + forceVector);
             puck.GetComponentInChildren<Rigidbody>().AddForce(forceVector);
         }
     }
