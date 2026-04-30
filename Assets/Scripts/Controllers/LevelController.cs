@@ -27,6 +27,13 @@ public class LevelController : MonoBehaviour
         {
             // TODO: No second player set, so make a CPU one.
         }
+
+        foreach (var wall in _levelModel.Walls)
+        {
+            var wallGO = Instantiate(wall.WallPrefab);
+            wallGO.transform.SetPositionAndRotation(wall.Location, Quaternion.Euler(wall.Rotation));
+            wallGO.transform.localScale = wall.Scale;
+        }
     }
 
     // Update is called once per frame
