@@ -148,10 +148,7 @@ public class ReadmeEditor : Editor
             GUILayout.Space(k_Space);
         }
 
-        if (GUILayout.Button("Remove Readme Assets", ButtonStyle))
-        {
-            RemoveTutorial();
-        }
+        GUILayout.Box("Enter Debug view in the inspector via ⋮ to change the Readme");
     }
 
     bool m_Initialized;
