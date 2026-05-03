@@ -32,5 +32,5 @@ public class WallModel
     /// <summary>
     /// Prefab for the wall. Should have collision but be immobile.
     /// </summary>
-    public GameObject WallPrefab;
+    public Wall WallPrefab;
 }

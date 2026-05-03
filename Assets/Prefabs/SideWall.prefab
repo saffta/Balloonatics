@@ -121,6 +121,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1684640922725066115}
+  - component: {fileID: 6414514422372458496}
   m_Layer: 0
   m_Name: SideWall
   m_TagString: Untagged
@@ -144,3 +145,23 @@ Transform:
   - {fileID: 4391549585084178484}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6414514422372458496
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7527602469014424736}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f1c56187ee42e144b209baa4bae48c7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Wall
+  WallModel:
+    Effect: 0
+    EffectMagnitude: 0
+    Location: {x: 0, y: 0, z: 0}
+    Scale: {x: 0, y: 0, z: 0}
+    Rotation: {x: 0, y: 0, z: 0}
+    Skin: {fileID: 0}
+    WallPrefab: {fileID: 0}

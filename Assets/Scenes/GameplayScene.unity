@@ -232,28 +232,28 @@ MonoBehaviour:
       Scale: {x: 1, y: 1, z: 1}
       Rotation: {x: 0, y: 0, z: 0}
       Skin: {fileID: 0}
-      WallPrefab: {fileID: 7527602469014424736, guid: be6315e7daa5b0f418a6e9b4ad878117, type: 3}
+      WallPrefab: {fileID: 6414514422372458496, guid: be6315e7daa5b0f418a6e9b4ad878117, type: 3}
     - Effect: 1
       EffectMagnitude: 25
       Location: {x: 7.5, y: 0, z: 0}
       Scale: {x: 1, y: 1, z: 1}
       Rotation: {x: 0, y: 0, z: 0}
       Skin: {fileID: 0}
-      WallPrefab: {fileID: 7527602469014424736, guid: be6315e7daa5b0f418a6e9b4ad878117, type: 3}
+      WallPrefab: {fileID: 6414514422372458496, guid: be6315e7daa5b0f418a6e9b4ad878117, type: 3}
     - Effect: 1
       EffectMagnitude: 25
       Location: {x: 0, y: 0, z: 5}
       Scale: {x: 1, y: 1, z: 1}
       Rotation: {x: 0, y: 0, z: 0}
       Skin: {fileID: 0}
-      WallPrefab: {fileID: 7527602469014424736, guid: 10a0314e855c60a4f88ba332b37b382e, type: 3}
+      WallPrefab: {fileID: 6439165989227944623, guid: 10a0314e855c60a4f88ba332b37b382e, type: 3}
     - Effect: 1
       EffectMagnitude: 25
       Location: {x: 0, y: 0, z: -5}
       Scale: {x: 1, y: 1, z: 1}
       Rotation: {x: 0, y: 0, z: 0}
       Skin: {fileID: 0}
-      WallPrefab: {fileID: 7527602469014424736, guid: 10a0314e855c60a4f88ba332b37b382e, type: 3}
+      WallPrefab: {fileID: 6439165989227944623, guid: 10a0314e855c60a4f88ba332b37b382e, type: 3}
     Obstacles: []
   _player1Controller: {fileID: 1115286617}
   _player2Controller: {fileID: 0}

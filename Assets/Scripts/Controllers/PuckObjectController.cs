@@ -35,19 +35,6 @@ public class PuckObjectController : MonoBehaviour
         puck.OnPuckCollision += Puck_OnPuckCollision;
     }
 
-    //public void AllPlayerPucksAdded()
-    //{
-    //    AddPuckUIs();
-    //}
-
-    //private void AddPuckUIs()
-    //{
-    //    foreach (var puck in _pucks)
-    //    {
-    //        _puckUIViewModel.AddPuck(puck);
-    //    }
-    //}
-
     private void Puck_OnPuckCollision(Puck puck, Collision obj)
     {
         var puckIndex = _pucks.IndexOf(puck);
@@ -56,8 +43,18 @@ public class PuckObjectController : MonoBehaviour
         {
             // Ran into another puck.
             puck.PuckModel.Health -= hitPuck.PuckModel.FightForce;
-            Debug.Log(puck.name + " ran into another puck. Health now: " + puck.PuckModel.Health);
+            //Debug.Log(puck.name + " ran into another puck. Health now: " + puck.PuckModel.Health);
             _gameUIViewModel.UpdatePuckHealth(puckIndex, puck.PuckModel.Health);
+        }
+        else
+        {
+            var hitWall = obj.gameObject.GetComponentInParent<Wall>();
+            if (hitWall != null && hitWall.WallModel.Effect == PlayerEffects.Damage)
+            {
+                puck.PuckModel.Health -= (int)hitWall.WallModel.EffectMagnitude;
+                //Debug.Log(puck.name + " ran into a wall. Health now: " + puck.PuckModel.Health);
+                _gameUIViewModel.UpdatePuckHealth(puckIndex, puck.PuckModel.Health);
+            }
         }
     }
 
@@ -76,7 +73,7 @@ public class PuckObjectController : MonoBehaviour
             var q = Quaternion.AngleAxis(direction, Vector3.up);
             Vector3 forwardVector = q * Vector3.right;
             var forceVector = forwardVector * force;
-            Debug.Log("Launch puck from " + puck.transform.position + " at " + direction + " with force of " + force + " => " + forwardVector + " " + forceVector);
+            //Debug.Log("Launch puck from " + puck.transform.position + " at " + direction + " with force of " + force + " => " + forwardVector + " " + forceVector);
             puck.GetComponentInChildren<Rigidbody>().AddForce(forceVector);
         }
     }

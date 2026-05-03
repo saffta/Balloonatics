@@ -15,7 +15,7 @@ public class PlayerController : MonoBehaviour
     {
         if (_puckObjectController == null)
         {
-            Debug.Log("Puck Object Controller not set, so finding one in the scene");
+            Debug.Log("Puck Object Controller not set on the PlayerController, so finding one in the scene");
             _puckObjectController = FindAnyObjectByType<PuckObjectController>();
         }
 
@@ -24,8 +24,8 @@ public class PlayerController : MonoBehaviour
             // Not enough pucks, clone the first to fill out the List
             while(_playerModel.Pucks.Count < 3)
             {
+                Debug.Log("Only " + _playerModel.Pucks.Count + " PuckModels in PlayerModel, so adding another");
                 _playerModel.Pucks.Add(new PuckModel(_playerModel.Pucks[0]));
-                Debug.Log("Added another puck to player controller");
             }
         }
     }
@@ -33,7 +33,7 @@ public class PlayerController : MonoBehaviour
     public void SpawnPucks(Vector3[] startingPositions)
     {
         int pucks = Mathf.Min(_playerModel.Pucks.Count, startingPositions.Length);
-        Debug.Log("Spawning " + pucks + " pucks. " + _playerModel.Pucks.Count + " " + startingPositions.Length);
+        //Debug.Log("Spawning " + pucks + " pucks. " + _playerModel.Pucks.Count + " " + startingPositions.Length);
         for (var i = 0; i < pucks; i++)
         {
             _playerModel.Pucks[i].Position = startingPositions[i];
@@ -41,7 +41,7 @@ public class PlayerController : MonoBehaviour
 
         if (_spawnedPucks.Count != 0)
         {
-            // TODO: Clean up previous pucks
+            // TODO: Clean up previous pucks. push this into PuckObjectController?
         }
 
         foreach (var puckModel in _playerModel.Pucks)
@@ -51,12 +51,5 @@ public class PlayerController : MonoBehaviour
             _spawnedPucks.Add(puck);
             _puckObjectController.AddPuckFromPlayer(puck);
         }
-        //_puckObjectController.AllPlayerPucksAdded();
-    }
-
-    // Update is called once per frame
-    private void Update()
-    {
-        
     }
 }

@@ -28,11 +28,12 @@ public class LevelController : MonoBehaviour
             // TODO: No second player set, so make a CPU one.
         }
 
-        foreach (var wall in _levelModel.Walls)
+        foreach (var wallModel in _levelModel.Walls)
         {
-            var wallGO = Instantiate(wall.WallPrefab);
-            wallGO.transform.SetPositionAndRotation(wall.Location, Quaternion.Euler(wall.Rotation));
-            wallGO.transform.localScale = wall.Scale;
+            var wall = Instantiate(wallModel.WallPrefab, wallModel.Location, Quaternion.Euler(wallModel.Rotation));
+            wall.WallModel = wallModel;
+            //wall.transform.SetPositionAndRotation(wallModel.Location, Quaternion.Euler(wallModel.Rotation));
+            wall.transform.localScale = wallModel.Scale;
         }
     }
 
