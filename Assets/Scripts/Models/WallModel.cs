@@ -5,6 +5,15 @@ using UnityEngine;
 public class WallModel
 {
     /// <summary>
+    /// <see cref="PlayerEffects"/> when hitting this wall
+    /// </summary>
+    public PlayerEffects Effect;
+    /// <summary>
+    /// Magnitude of the effect.
+    /// So for a Damage effect, the amount would be how much damage the puck would take from it
+    /// </summary>
+    public float EffectMagnitude;
+    /// <summary>
     /// Spawn location of this wall
     /// </summary>
     public Vector3 Location;

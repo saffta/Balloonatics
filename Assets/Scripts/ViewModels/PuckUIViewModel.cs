@@ -28,10 +28,10 @@ public class PuckUIViewModel : MonoBehaviour
         public readonly VisualElement Circle;
         public readonly DragArrow Arrow;
         public readonly EntityId PuckEntityId;
-        public readonly GameObject Puck;
+        public readonly Puck Puck;
         public bool Dragging;
 
-        public DragGroup(VisualElement dragCircle, DragArrow forceArrow, EntityId puckEntityId, GameObject puck)
+        public DragGroup(VisualElement dragCircle, DragArrow forceArrow, EntityId puckEntityId, Puck puck)
         {
             Circle = dragCircle;
             Arrow = forceArrow;
@@ -63,7 +63,7 @@ public class PuckUIViewModel : MonoBehaviour
         _halfShift = new(halfWidth, halfHeight, 0);
     }
 
-    public void AddPuck(GameObject puck)
+    public void AddPuck(Puck puck)
     {
         var puckEntityId = puck.GetEntityId();
         if (_dragGroups.ContainsKey(puckEntityId))

@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 4119926628956364373}
   - component: {fileID: 3805775057407192855}
   - component: {fileID: 325229084613688830}
+  - component: {fileID: 5867475814124170144}
   m_Layer: 0
   m_Name: PuckMesh
   m_TagString: Untagged
@@ -140,3 +141,15 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &5867475814124170144
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1608609253299108965}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 718306a965b7c564c887a695de9237c8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Puck

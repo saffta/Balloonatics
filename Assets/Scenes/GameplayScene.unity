@@ -226,34 +226,35 @@ MonoBehaviour:
     FloorSkin: {fileID: 0}
     Friction: 0.05
     Walls:
-    - Location: {x: -7.5, y: 0, z: 0}
+    - Effect: 1
+      EffectMagnitude: 25
+      Location: {x: -7.5, y: 0, z: 0}
       Scale: {x: 1, y: 1, z: 1}
       Rotation: {x: 0, y: 0, z: 0}
       Skin: {fileID: 0}
       WallPrefab: {fileID: 7527602469014424736, guid: be6315e7daa5b0f418a6e9b4ad878117, type: 3}
-    - Location: {x: 7.5, y: 0, z: 0}
+    - Effect: 1
+      EffectMagnitude: 25
+      Location: {x: 7.5, y: 0, z: 0}
       Scale: {x: 1, y: 1, z: 1}
       Rotation: {x: 0, y: 0, z: 0}
       Skin: {fileID: 0}
       WallPrefab: {fileID: 7527602469014424736, guid: be6315e7daa5b0f418a6e9b4ad878117, type: 3}
-    - Location: {x: 0, y: 0, z: 5}
+    - Effect: 1
+      EffectMagnitude: 25
+      Location: {x: 0, y: 0, z: 5}
       Scale: {x: 1, y: 1, z: 1}
       Rotation: {x: 0, y: 0, z: 0}
       Skin: {fileID: 0}
       WallPrefab: {fileID: 7527602469014424736, guid: 10a0314e855c60a4f88ba332b37b382e, type: 3}
-    - Location: {x: 0, y: 0, z: -5}
+    - Effect: 1
+      EffectMagnitude: 25
+      Location: {x: 0, y: 0, z: -5}
       Scale: {x: 1, y: 1, z: 1}
       Rotation: {x: 0, y: 0, z: 0}
       Skin: {fileID: 0}
       WallPrefab: {fileID: 7527602469014424736, guid: 10a0314e855c60a4f88ba332b37b382e, type: 3}
-    Obstacles:
-    - Effect: 0
-      EffectMagnitude: 0
-      Location: {x: 0, y: 0, z: 0}
-      Scale: {x: 0, y: 0, z: 0}
-      Rotation: {x: 0, y: 0, z: 0}
-      Skin: {fileID: 0}
-      ObstaclePrefab: {fileID: 0}
+    Obstacles: []
   _player1Controller: {fileID: 1115286617}
   _player2Controller: {fileID: 0}
 --- !u!4 &283471061
@@ -565,6 +566,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PuckObjectController
   _puckUIViewModel: {fileID: 2015355379}
+  _gameUIViewModel: {fileID: 0}
   _puckVelocityScale: 200
 --- !u!4 &554381360
 Transform:
@@ -775,12 +777,12 @@ MonoBehaviour:
     PlayerID: 
     Pucks:
     - Health: 100
+      FightForce: 20
       Friction: 0.05
       Position: {x: 0, y: 0, z: 0}
       AimAngle: 0
       AimForce: 0
-      PuckPrefab: {fileID: 1608609253299108965, guid: a8a3498517ba3ff4dbeaeb20ad9dc845, type: 3}
-  _puckUIViewModel: {fileID: 2015355379}
+      PuckPrefab: {fileID: 5867475814124170144, guid: a8a3498517ba3ff4dbeaeb20ad9dc845, type: 3}
   _puckObjectController: {fileID: 554381359}
 --- !u!4 &1115286618
 Transform:

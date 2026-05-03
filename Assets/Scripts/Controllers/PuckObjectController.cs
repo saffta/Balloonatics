@@ -1,29 +1,63 @@
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class PuckObjectController : MonoBehaviour
 {
     public PuckUIViewModel _puckUIViewModel;
+    public GameUIViewModel _gameUIViewModel;
 
     public float _puckVelocityScale;
 
-    private readonly List<GameObject> _pucks = new();
+    private readonly List<Puck> _pucks = new();
 
-    public void AddPuckFromPlayer(GameObject puck)
+    // Awake is called when the script instance is being loaded
+    private void Awake()
     {
-        _pucks.Add(puck);
-    }
-
-    public void AllPlayerPucksAdded()
-    {
-        AddPuckUIs();
-    }
-
-    private void AddPuckUIs()
-    {
-        foreach (var puck in _pucks)
+        if (_puckUIViewModel == null)
         {
-            _puckUIViewModel.AddPuck(puck);
+            Debug.Log("Puck UI View Model not set in PuckObjectController, so finding one in the scene");
+            _puckUIViewModel = FindAnyObjectByType<PuckUIViewModel>();
+        }
+        if (_gameUIViewModel == null)
+        {
+            Debug.Log("Game UI View Model not set in PuckObjectController, so finding one in the scene");
+            _gameUIViewModel = FindAnyObjectByType<GameUIViewModel>();
+        }
+    }
+
+    public void AddPuckFromPlayer(Puck puck)
+    {
+        var puckIndex = _pucks.Count;
+        _pucks.Add(puck);
+        _puckUIViewModel.AddPuck(puck);
+        _gameUIViewModel.UpdatePuckHealth(puckIndex, puck.PuckModel.Health);
+        puck.OnPuckCollision += Puck_OnPuckCollision;
+    }
+
+    //public void AllPlayerPucksAdded()
+    //{
+    //    AddPuckUIs();
+    //}
+
+    //private void AddPuckUIs()
+    //{
+    //    foreach (var puck in _pucks)
+    //    {
+    //        _puckUIViewModel.AddPuck(puck);
+    //    }
+    //}
+
+    private void Puck_OnPuckCollision(Puck puck, Collision obj)
+    {
+        var puckIndex = _pucks.IndexOf(puck);
+        // TODO: sort out what kind of thing it hit.
+        if (obj.gameObject.TryGetComponent<Puck>(out var hitPuck))
+        {
+            // Ran into another puck.
+            puck.PuckModel.Health -= hitPuck.PuckModel.FightForce;
+            Debug.Log(puck.name + " ran into another puck. Health now: " + puck.PuckModel.Health);
+            _gameUIViewModel.UpdatePuckHealth(puckIndex, puck.PuckModel.Health);
         }
     }
 

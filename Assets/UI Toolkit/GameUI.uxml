@@ -1,7 +1,14 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <Style src="project://database/Assets/UI%20Toolkit/MovementTestStyles.uss?fileID=7433441132597879392&amp;guid=53b14c27395ed4044af2f2c2ff1a7a12&amp;type=3#MovementTestStyles"/>
     <ui:VisualElement name="root" picking-mode="Ignore" class="game-ui-root">
-        <ui:VisualElement name="Launch_Container" picking-mode="Ignore" class="launch-button-container" style="flex-grow: 1;">
+        <ui:VisualElement name="Player_Status_Container" class="player-status-container">
+            <ui:VisualElement name="Puck_Health_Container" class="puck-health-container">
+                <ui:ProgressBar value="22" title="Puck 1"/>
+                <ui:ProgressBar value="22" title="Puck 2"/>
+                <ui:ProgressBar value="22" title="Puck 3"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="Launch_Container" picking-mode="Ignore" class="launch-button-container">
             <ui:Button text="Launch" name="Launch_Button" enabled="false" focusable="false" class="launch-button"/>
         </ui:VisualElement>
     </ui:VisualElement>

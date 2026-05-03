@@ -5,20 +5,11 @@ using UnityEngine;
 public class ObstacleModel
 {
     /// <summary>
-    /// Types of effects from the puck running into this obstacle.
-    /// Just Damage for now
+    /// <see cref="PlayerEffects"/> when hitting this obstacle
     /// </summary>
-    [Serializable]
-    public enum PlayerEffect
-    {
-        Damage,
-    }
-
+    public PlayerEffects Effect;
     /// <summary>
-    /// <see cref="PlayerEffect"/> when hitting this obstacle
-    /// </summary>
-    public PlayerEffect Effect;
-    /// <summary>
+    /// Magnitude of the effect.
     /// So for a Damage effect, the amount would be how much damage the puck would take from it
     /// </summary>
     public float EffectMagnitude;

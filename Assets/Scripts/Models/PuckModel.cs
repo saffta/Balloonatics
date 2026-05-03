@@ -9,6 +9,10 @@ public class PuckModel
     /// </summary>
     public int Health = 100;
     /// <summary>
+    /// How much damage the puck inflicts when it hits something
+    /// </summary>
+    public int FightForce;
+    /// <summary>
     /// Individual friction coeffictient of this puck. Combines with <see cref="LevelModel.Friction"/>
     /// </summary>
     public float Friction = 0.05f;
@@ -27,7 +31,7 @@ public class PuckModel
     /// <summary>
     /// Prefab used to instanitate this puck. Should have a RigidBody that isn't effected by gravity
     /// </summary>
-    public GameObject PuckPrefab;
+    public Puck PuckPrefab;
 
     /// <summary>
     /// Copy constructor. NOTE: Needs to be manually updated if any additional class variables are added.
@@ -36,6 +40,7 @@ public class PuckModel
     public PuckModel(PuckModel modelToCopy)
     {
         Health = modelToCopy.Health;
+        FightForce = modelToCopy.FightForce;
         Friction = modelToCopy.Friction;
         Position = modelToCopy.Position;
         AimAngle = modelToCopy.AimAngle;

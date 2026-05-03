@@ -5,19 +5,14 @@ using UnityEngine;
 public class PlayerController : MonoBehaviour
 {
     public PlayerModel _playerModel;
-    public PuckUIViewModel _puckUIViewModel;
+    //public PuckUIViewModel _puckUIViewModel;
     public PuckObjectController _puckObjectController;
 
-    private readonly List<GameObject> _spawnedPucks = new();
+    private readonly List<Puck> _spawnedPucks = new();
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    // Awake is called when the script instance is being loaded
     private void Awake()
     {
-        if (_puckUIViewModel == null)
-        {
-            Debug.Log("Puck UI View Model not set, so finding one in the scene");
-            _puckUIViewModel = FindAnyObjectByType<PuckUIViewModel>();
-        }
         if (_puckObjectController == null)
         {
             Debug.Log("Puck Object Controller not set, so finding one in the scene");
@@ -52,11 +47,11 @@ public class PlayerController : MonoBehaviour
         foreach (var puckModel in _playerModel.Pucks)
         {
             var puck = Instantiate(puckModel.PuckPrefab, puckModel.Position, Quaternion.identity);
-            _puckUIViewModel.AddPuck(puck);
+            puck.PuckModel = puckModel;
             _spawnedPucks.Add(puck);
             _puckObjectController.AddPuckFromPlayer(puck);
         }
-        _puckObjectController.AllPlayerPucksAdded();
+        //_puckObjectController.AllPlayerPucksAdded();
     }
 
     // Update is called once per frame
