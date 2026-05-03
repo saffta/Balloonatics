@@ -222,7 +222,10 @@ MonoBehaviour:
     - {x: 0, y: 0, z: 0}
     - {x: -2.61, y: 0, z: -2.82}
     - {x: 2.61, y: 0, z: -2.82}
-    Player2StartingPositions: []
+    Player2StartingPositions:
+    - {x: 0, y: 0, z: 3}
+    - {x: -3, y: 0, z: 3}
+    - {x: 3, y: 0, z: 3}
     FloorSkin: {fileID: 0}
     Friction: 0.05
     Walls:
@@ -256,7 +259,7 @@ MonoBehaviour:
       WallPrefab: {fileID: 6439165989227944623, guid: 10a0314e855c60a4f88ba332b37b382e, type: 3}
     Obstacles: []
   _player1Controller: {fileID: 1115286617}
-  _player2Controller: {fileID: 0}
+  _player2Controller: {fileID: 1393281705}
 --- !u!4 &283471061
 Transform:
   m_ObjectHideFlags: 0
@@ -799,6 +802,61 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1393281704
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1393281706}
+  - component: {fileID: 1393281705}
+  m_Layer: 0
+  m_Name: CpuController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1393281705
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1393281704}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe59844525007b34aa47bcc85f61c1c8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerController
+  _playerModel:
+    PlayerID: 
+    Pucks:
+    - Health: 100
+      FightForce: 20
+      Friction: 0.05
+      Position: {x: 0, y: 0, z: 0}
+      AimAngle: 0
+      AimForce: 0
+      PuckPrefab: {fileID: 5867475814124170144, guid: a8a3498517ba3ff4dbeaeb20ad9dc845, type: 3}
+  _puckObjectController: {fileID: 554381359}
+--- !u!4 &1393281706
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1393281704}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: -0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2015355378
 GameObject:
   m_ObjectHideFlags: 0
@@ -880,4 +938,5 @@ SceneRoots:
   - {fileID: 143890753}
   - {fileID: 283471061}
   - {fileID: 1115286618}
+  - {fileID: 1393281706}
   - {fileID: 971149018}

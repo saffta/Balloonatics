@@ -23,9 +23,10 @@ public class LevelController : MonoBehaviour
 
         _player1Controller.SpawnPucks(_levelModel.Player1StartingPositions);
 
-        if (_player2Controller == null)
+        if (_player2Controller != null)
         {
             // TODO: No second player set, so make a CPU one.
+            _player2Controller.SpawnPucks(_levelModel.Player2StartingPositions);
         }
 
         foreach (var wallModel in _levelModel.Walls)

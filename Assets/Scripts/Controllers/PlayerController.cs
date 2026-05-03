@@ -49,7 +49,12 @@ public class PlayerController : MonoBehaviour
             var puck = Instantiate(puckModel.PuckPrefab, puckModel.Position, Quaternion.identity);
             puck.PuckModel = puckModel;
             _spawnedPucks.Add(puck);
-            _puckObjectController.AddPuckFromPlayer(puck);
+            AddPuckToObjectController(puck);
         }
+    }
+
+    protected virtual void AddPuckToObjectController(Puck puck)
+    {
+        _puckObjectController.AddPuckFromPlayer(puck);
     }
 }

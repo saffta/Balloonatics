@@ -28,9 +28,26 @@ public class PuckObjectController : MonoBehaviour
 
     public void AddPuckFromPlayer(Puck puck)
     {
+        AddPuck(puck);
+    }
+
+    public void AddPuckFromCPU(Puck puck)
+    {
+        AddPuck(puck, false);
+    }
+
+    private void AddPuck(Puck puck, bool fromPlayer = true)
+    {
         var puckIndex = _pucks.Count;
         _pucks.Add(puck);
-        _puckUIViewModel.AddPuck(puck);
+        if (fromPlayer)
+        {
+            _puckUIViewModel.AddPuck(puck);
+        }
+        else
+        {
+            _puckUIViewModel.AddOpponentPuck(puck);
+        }
         _gameUIViewModel.UpdatePuckHealth(puckIndex, puck.PuckModel.Health);
         puck.OnPuckCollision += Puck_OnPuckCollision;
     }

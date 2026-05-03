@@ -9,7 +9,9 @@ public class GameUIViewModel : MonoBehaviour
     private UIDocument _uiDocument;
     private Button _launchButton;
     private VisualElement _playerStatus;
+    private VisualElement _opponentStatus;
     private List<ProgressBar> _playerPuckHealth;
+    private List<ProgressBar> _opponentPuckHealth;
 
     // Awake is called when the script instance is being loaded
     private void Awake()
@@ -27,6 +29,8 @@ public class GameUIViewModel : MonoBehaviour
 
         _playerStatus = _uiDocument.rootVisualElement.Q<VisualElement>("Player_Status_Container");
         _playerPuckHealth = _playerStatus.Query<ProgressBar>().ToList();
+        _opponentStatus = _uiDocument.rootVisualElement.Q<VisualElement>("Opponent_Status_Container");
+        _opponentPuckHealth = _opponentStatus.Query<ProgressBar>().ToList();
 
         PuckUIViewModel.OnAimPuckEvent += PuckUIController_OnAimPuckEvent;
     }
@@ -38,7 +42,9 @@ public class GameUIViewModel : MonoBehaviour
 
     public void UpdatePuckHealth(int puckIndex, int newHealth)
     {
-        var puckHealth = _playerPuckHealth[puckIndex];
+        var puckHealth = (puckIndex < _playerPuckHealth.Count ?
+            _playerPuckHealth[puckIndex] :
+            _opponentPuckHealth[puckIndex - _playerPuckHealth.Count]);
         puckHealth.value = newHealth;
     }
 

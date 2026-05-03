@@ -192,3 +192,23 @@
     flex-grow: 1;
     justify-content: center;
 }
+
+.opponent {
+    background-image: url("project://database/Assets/UI/WhiteCircle.png?fileID=2800000&guid=a2be1e842813c914f96b36fd0c8a487c&type=3#WhiteCircle");
+    width: 64px;
+    height: 64px;
+    aspect-ratio: 1;
+    -unity-background-image-tint-color: rgba(183, 75, 105, 0.5);
+    position: absolute;
+}
+
+.opponent-status-container {
+    flex-grow: 1;
+    position: absolute;
+    width: 20%;
+    max-width: 20%;
+    min-height: 100%;
+    justify-content: center;
+    left: auto;
+    right: 0;
+}

@@ -3,5 +3,6 @@
     <ui:VisualElement name="root" class="puck-root">
         <ui:VisualElement name="DragArea" class="drag-area hidden"/>
         <DragArrow name="ForceArrow" class="hidden force-arrow"/>
+        <ui:VisualElement name="Opponent" class="hidden opponent"/>
     </ui:VisualElement>
 </ui:UXML>

@@ -8,6 +8,13 @@
                 <ui:ProgressBar value="22" title="Puck 3"/>
             </ui:VisualElement>
         </ui:VisualElement>
+        <ui:VisualElement name="Opponent_Status_Container" class="opponent-status-container">
+            <ui:VisualElement name="Puck_Health_Container" class="puck-health-container">
+                <ui:ProgressBar value="22" title="Puck 1"/>
+                <ui:ProgressBar value="22" title="Puck 2"/>
+                <ui:ProgressBar value="22" title="Puck 3"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
         <ui:VisualElement name="Launch_Container" picking-mode="Ignore" class="launch-button-container">
             <ui:Button text="Launch" name="Launch_Button" enabled="false" focusable="false" class="launch-button"/>
         </ui:VisualElement>

@@ -15,8 +15,10 @@ public class PuckUIViewModel : MonoBehaviour
     private VisualElement _root;
     private VisualElement _dragStartCircle;
     private VisualElement _forceArrow;
+    private VisualElement _opponentCircle;
 
     private readonly Dictionary<EntityId, DragGroup> _dragGroups = new();
+    private readonly Dictionary<EntityId, OpponentGroup> _opponentGroups = new();
 
     private Vector3 _halfShift;
     private readonly Vector3 _screenScale = new(1, -1, 1);
@@ -46,6 +48,20 @@ public class PuckUIViewModel : MonoBehaviour
         }
     }
 
+    private struct OpponentGroup
+    {
+        public readonly VisualElement Circle;
+        public readonly EntityId PuckEntityId;
+        public readonly Puck Puck;
+
+        public OpponentGroup(VisualElement circle, EntityId puckEntityId, Puck puck)
+        {
+            Circle = circle;
+            PuckEntityId = puckEntityId;
+            Puck = puck;
+        }
+    }
+
     // This function is called when the object becomes enabled and active
     private void OnEnable()
     {
@@ -54,6 +70,7 @@ public class PuckUIViewModel : MonoBehaviour
         _root = uiDocument.rootVisualElement.Q<VisualElement>("root");
         _dragStartCircle = _root.Q<VisualElement>("DragArea");
         _forceArrow = _root.Q<DragArrow>("ForceArrow");
+        _opponentCircle = _root.Q<VisualElement>("Opponent");
         // I HATE THAT I HAVE TO HARD CODE THIS. IT SHOULD BE EASY TO GET 
         _dragCircleCenter = new(32f, 32f);
         _arrowLengthPlusBuffer = 128 - 28;
@@ -109,8 +126,42 @@ public class PuckUIViewModel : MonoBehaviour
         //Debug.Log("Drag Group made " + _dragGroups.Count + " " + _dragGroups[puckEntityId]);
     }
 
+    public void AddOpponentPuck(Puck puck)
+    {
+        var puckEntityId = puck.GetEntityId();
+        if (_opponentGroups.ContainsKey(puckEntityId))
+        {
+            // This group has already been added to the UI list
+            UnhideAndUpdatePuckUI(_opponentGroups[puckEntityId]);
+            return;
+        }
+
+        // I really don't like that I need to do the cast, then shift, then multiply the y by -1.
+        // There is probably a better way, but this is what I have for now.
+        var screenCast = Camera.main.WorldToScreenPoint(puck.transform.position) - _halfShift;
+        screenCast.Scale(_screenScale);
+
+        // Make new Visual Elements
+        var opponentCircle = new VisualElement();
+        _root.Add(opponentCircle);
+        // populate all the information for the new drag circle
+        foreach (var className in _opponentCircle.GetClasses())
+        {
+            opponentCircle.AddToClassList(className);
+        }
+        opponentCircle.RemoveFromClassList("hidden");
+        opponentCircle.style.translate = screenCast;
+
+        _opponentGroups[puckEntityId] = new(opponentCircle, puckEntityId, puck);
+    }
+
     public float GetPuckAimDirection(EntityId puckId)
     {
+        if (!_dragGroups.ContainsKey(puckId))
+        {
+            // TODO: pull this from .... somewhere else?
+            return 0;
+        }
         var dragGroup = _dragGroups[puckId];
         var rotate = dragGroup.Arrow.resolvedStyle.rotate;
         var angle = rotate.angle.value;
@@ -129,6 +180,11 @@ public class PuckUIViewModel : MonoBehaviour
 
     public float GetPuckAimForce(EntityId puckId)
     {
+        if (!_dragGroups.ContainsKey(puckId))
+        {
+            // TODO: pull this from .... somewhere else?
+            return 0;
+        }
         var dragGroup = _dragGroups[puckId];
         return dragGroup.Arrow.resolvedStyle.scale.value.x;
     }
@@ -151,6 +207,10 @@ public class PuckUIViewModel : MonoBehaviour
         {
             UnhideAndUpdatePuckUI(dragGroup);
         }
+        foreach (var opponentGroup in _opponentGroups.Values)
+        {
+            UnhideAndUpdatePuckUI(opponentGroup);
+        }
     }
 
     private void UnhideAndUpdatePuckUI(DragGroup dragGroup)
@@ -164,12 +224,26 @@ public class PuckUIViewModel : MonoBehaviour
         dragGroup.Circle.RemoveFromClassList("hidden");
     }
 
+    private void UnhideAndUpdatePuckUI(OpponentGroup opponentGroup)
+    {
+        var screenCast = Camera.main.WorldToScreenPoint(opponentGroup.Puck.transform.position) - _halfShift;
+        screenCast.Scale(_screenScale);
+
+        opponentGroup.Circle.style.translate = screenCast;
+
+        opponentGroup.Circle.RemoveFromClassList("hidden");
+    }
+
     public void HidePuckUIs()
     {
         foreach(var dragGroup in _dragGroups.Values)
         {
             dragGroup.Circle.AddToClassList("hidden");
             dragGroup.Arrow.AddToClassList("hidden");
+        }
+        foreach (var opponentGroup in _opponentGroups.Values)
+        {
+            opponentGroup.Circle.AddToClassList("hidden");
         }
     }
 
